@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../secciones/menu'); %>
+            
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h1 class="mb-0">Gestión de Usuarios Vinculación</h1>
+                    <p class="mb-0">UT de San Juan</p>
+                </div>
+                <img src="/img/logo.png" alt="Logo" style="height: 65px;">
+            </div>
+
+            <div class="row mt-4 mb-4">
+                <div class="col-2"></div>
+                <div class="col-8">
+                    <form action="/guardarUsuario" method="POST">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Insertar Usuario</h2>
+                            </div>
+                            <div class="card-body">
+                                <h6 class="text-muted mb-3">Datos Personales</h6>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-md-4">
+                                        <input type="text" class="form-control" name="nombreUsuario" placeholder="Nombre(s)" required />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="text" class="form-control" name="apellidoPaterno" placeholder="Apellido Paterno" required />
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="text" class="form-control" name="apellidoMaterno" placeholder="Apellido Materno" required />
+                                    </div>
+                                </div>
+
+                                <hr>
+                                <h6 class="text-muted mb-3">Datos de la Cuenta</h6>
+                                <input type="email" class="form-control mb-3" name="correoUsuario" placeholder="Correo Electrónico" required />
+
+                                <select class="form-select mb-3" name="rolUsuario" required>
+                                    <option value="">Selecciona un Rol</option>
+                                    <option value="Administrador">Administrador</option>
+                                    <option value="Usuario">Usuario</option>
+                                </select>
+
+                                <select class="form-select" name="estadoUsuario" required>
+                                    <option value="Activo">Activo</option>
+                                    <option value="Inactivo">Inactivo</option>
+                                </select>
+                            </div>
+                            <div class="card-footer">
+                                <a class="btn btn-secondary" href="/listaUsuarios">Cancelar</a>
+                                <button type="submit" class="btn btn-primary">Guardar</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer mt-auto py-3 bg-white border-top">
+        <%- include('../secciones/footer'); %>
+    </footer>
+</body>
+</html>

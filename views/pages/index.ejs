@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <main>
+        <div class="container">
+            <%- include('../secciones/menu'); %>
+            
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h1 class="mb-0">Gestión de Usuarios Vinculación</h1>
+                    <p class="mb-0">UT de San Juan</p>
+                </div>
+                <img src="/img/logo.png" alt="Logo" style="height: 65px;">
+            </div>
+
+            <div class="card mt-4 mb-4">
+                <div class="card-header">
+                    <h5>Datos del Equipo</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Materia:</strong> Aplicaciones Web</p>
+                    <p><strong>Grupo:</strong> EVD1SM-25ERS</p>
+                    <hr>
+                    <h6>Integrantes:</h6>
+                    <ul>
+                        <li>ALVAREZ VARGAS JANET</li>
+                        <li>CHAVEZ MARTINEZ ISMAEL ADAIR</li>
+                        <li>OLGUIN ALAMO JOSE DE JESUS</li>
+                        <li>PAZ VALERIO JUAN</li>
+                    </ul>
+                    <a href="/listaUsuarios" class="btn btn-primary mt-2">Ir a Gestión de Usuarios</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer mt-auto py-3 bg-white border-top">
+        <%- include('../secciones/footer'); %>
+    </footer>
+</body>
+</html>

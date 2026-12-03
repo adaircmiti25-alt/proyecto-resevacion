@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <%- include('../secciones/head'); %>
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+    <main>
+        <div class="container">
+            <%- include('../secciones/menu'); %>
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h2 class="mb-0">Gestión de Usuarios Vinculación</h2>
+                    <small class="text-muted">Administración de accesos, roles y permisos del sistema.</small>
+                </div>
+                <a href="/insertaUsuario" class="btn btn-primary">+ Agregar Nuevo Usuario</a>
+            </div>
+
+            <% 
+                let total = usuarios.length;
+                let activos = usuarios.filter(u => u.estadoUsuario === 'Activo').length;
+                let inactivos = usuarios.filter(u => u.estadoUsuario === 'Inactivo').length;
+                let admins = usuarios.filter(u => u.rolUsuario === 'Administrador').length;
+            %>
+
+            <!-- Tarjetas de resumen -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-3">
+                    <div class="card p-3">
+                        <small class="text-muted fw-bold">TOTAL USUARIOS</small>
+                        <h3 class="mb-0"><%= total %></h3>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3">
+                        <small class="text-muted fw-bold">USUARIOS ACTIVOS</small>
+                        <h3 class="mb-0 text-success"><%= activos %></h3>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3">
+                        <small class="text-muted fw-bold">USUARIOS INACTIVOS</small>
+                        <h3 class="mb-0 text-secondary"><%= inactivos %></h3>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card p-3">
+                        <small class="text-muted fw-bold">ADMINISTRADORES</small>
+                        <h3 class="mb-0 text-primary"><%= admins %></h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabla -->
+            <div class="card mb-4">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0" id="tablaUsuarios">
+                        <thead class="table-light">
+                            <tr>
+                                <th>USUARIO</th>
+                                <th>CORREO ELECTRÓNICO</th>
+                                <th>ROL</th>
+                                <th>ESTADO</th>
+                                <th>FECHA REGISTRO</th>
+                                <th>ACCIONES</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% if (usuarios.length === 0) { %>
+                                <tr>
+                                    <td colspan="6" class="text-center py-4 text-muted">No hay usuarios registrados</td>
+                                </tr>
+                            <% } else { %>
+                                <% usuarios.forEach((user) => { %>
+                                    <tr>
+                                        <td><%= user.nombreUsuario %> <%= user.apellidoPaterno %> <%= user.apellidoMaterno %></td>
+                                        <td><%= user.correoUsuario %></td>
+                                        <td><%= user.rolUsuario %></td>
+                                        <td>
+                                            <span class="badge <%= user.estadoUsuario === 'Activo' ? 'bg-success' : 'bg-secondary' %>">
+                                                <%= user.estadoUsuario %>
+                                            </span>
+                                        </td>
+                                        <td><%= user.fechaRegistro %></td>
+                                        <td>
+                                            <a href="/modificarUsuario/<%= user.idUsuario %>" class="btn btn-sm btn-warning">Editar</a>
+                                            <a href="/eliminarUsuario/<%= user.idUsuario %>" class="btn btn-sm btn-danger">Eliminar</a>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer mt-auto py-3 bg-white border-top">
+        <%- include('../secciones/footer'); %>
+    </footer>
+</body>
+</html>
